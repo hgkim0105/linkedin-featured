@@ -1,6 +1,217 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기</title><meta name="description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:title" content="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기"><meta property="og:description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:type" content="article"><meta property="og:url" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/"><meta property="og:image" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/cover.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../style.css"></head><body><main class="wrap"><header class="hero"><div class="eyebrow">INTERNAL DEVELOPER PLATFORM · FEATURED CASE STUDY</div><h1>사내 개발자 플랫폼(IDP)에<br>AI 에이전트 붙이기</h1><p>로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례입니다.</p><div class="actions"><a class="button" href="../">전체 포트폴리오</a></div></header><article class="case" id="idp-ai-agent">
 <figure class="slide"><img src="cover.png" alt="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기 표지" loading="eager"></figure>
 
+<section class="block" id="architecture">
+<div class="label">아키텍처</div>
+<h2>아키텍처 한눈에 보기</h2>
+<p>개발자가 쓰는 사내 개발자 플랫폼(IDP) 위에 AI 에이전트 계층을 나중에 붙였습니다. 에이전트는 조회는 직접 하고, 빌드 실행·취소는 사용자가 확인 카드를 누른 뒤에만 실행합니다.</p>
+<figure class="diagram">
+<svg class="arch arch-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 사내 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-d-title arch-d-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+<title id="arch-d-title">사내 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
+<desc id="arch-d-desc">아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있다. 위층 AI 에이전트는 조회 전용 경로로 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 만들며, 빌드 실행·취소는 사용자 확인 카드를 거친다.</desc>
+<defs>
+<marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b8ca"/></marker>
+<marker id="d-arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#49d9ff"/></marker>
+<marker id="d-arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker>
+</defs>
+<rect x="0" y="0" width="1100" height="900" rx="14" fill="#0a1626"/>
+
+<!-- AI layer -->
+<rect x="20" y="20" width="1060" height="380" rx="14" fill="#0d1a2b" stroke="#2b6f8f" stroke-width="1.5"/>
+<text x="44" y="54" fill="#49d9ff" font-size="15" font-weight="700" letter-spacing="1">위층 · AI 에이전트 계층</text>
+<text x="250" y="54" fill="#a9b8ca" font-size="15">기존 플랫폼 위에 나중에 추가</text>
+<rect x="640" y="34" width="416" height="32" rx="16" fill="#11243a" stroke="#49d9ff"/>
+<text x="848" y="55" fill="#f5f8fc" font-size="16" font-weight="700" text-anchor="middle">조회는 에이전트가, 실행은 사람이 결정한다</text>
+
+<rect x="44" y="160" width="190" height="100" rx="12" fill="#11243a" stroke="#49d9ff" stroke-width="1.5"/>
+<text x="139" y="204" fill="#f5f8fc" font-size="20" font-weight="700" text-anchor="middle">AI 에이전트</text>
+<text x="139" y="230" fill="#a9b8ca" font-size="14" text-anchor="middle">Agent Service</text>
+
+<!-- read path -->
+<text x="300" y="82" fill="#49d9ff" font-size="15" font-weight="700">조회 전용 · 읽기만 함</text>
+<path d="M234 190 H262 V128 H296" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d-arrow-cyan)"/>
+<path d="M262 128 V196 H296" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d-arrow-cyan)"/>
+<rect x="300" y="92" width="380" height="72" rx="10" fill="#0a1626" stroke="#213651"/>
+<text x="318" y="121" fill="#f5f8fc" font-size="17" font-weight="700">빌드 실패 원인 분석</text>
+<text x="318" y="146" fill="#a9b8ca" font-size="14">빌드 관리 시스템 · Jenkins 콘솔 로그 · P4 diff 조회</text>
+<rect x="300" y="172" width="380" height="48" rx="10" fill="#0a1626" stroke="#213651"/>
+<text x="318" y="202" fill="#f5f8fc" font-size="17" font-weight="700">빌드 업데이트 노트 생성 <tspan fill="#a9b8ca" font-size="14" font-weight="400">· Skill</tspan></text>
+
+<!-- action path -->
+<text x="262" y="262" fill="#f2b84b" font-size="15" font-weight="700">실행 · 사용자 확인 필요</text>
+<path d="M234 230 H262 V312 H296" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#d-arrow-amber)"/>
+<rect x="300" y="280" width="170" height="64" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="385" y="307" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">확인 카드</text>
+<text x="385" y="330" fill="#a9b8ca" font-size="13" text-anchor="middle">에이전트는 여기까지만</text>
+<path d="M470 312 H504" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#d-arrow-amber)"/>
+<text x="489" y="302" fill="#f2b84b" font-size="12" text-anchor="middle">누름</text>
+<rect x="508" y="280" width="170" height="64" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="593" y="318" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">사용자가 확인</text>
+<path d="M678 312 H712" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#d-arrow-amber)"/>
+<rect x="716" y="280" width="170" height="64" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="801" y="318" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">빌드 실행·취소</text>
+
+<!-- connectors between layers -->
+<path d="M420 400 V428" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#d-arrow-cyan)"/>
+<rect x="436" y="403" width="250" height="22" rx="6" fill="#0a1626"/>
+<text x="444" y="419" fill="#49d9ff" font-size="14">도구 호출 · 조회 전용(읽기만)</text>
+<path d="M801 344 V428" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#d-arrow-amber)"/>
+<rect x="813" y="403" width="200" height="22" rx="6" fill="#0a1626"/>
+<text x="821" y="419" fill="#f2b84b" font-size="14">확인한 뒤에만 실행</text>
+
+<!-- platform layer -->
+<rect x="20" y="432" width="1060" height="448" rx="14" fill="#0d1a2b" stroke="#213651" stroke-width="1.5"/>
+<text x="44" y="466" fill="#49d9ff" font-size="15" font-weight="700" letter-spacing="1">아래층 · 사내 개발자 플랫폼(IDP)</text>
+
+<rect x="44" y="540" width="140" height="80" rx="12" fill="#11243a" stroke="#3f789c"/>
+<text x="114" y="587" fill="#f5f8fc" font-size="19" font-weight="700" text-anchor="middle">개발자</text>
+<path d="M184 580 H222" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#d-arrow)"/>
+<rect x="226" y="530" width="190" height="100" rx="12" fill="#11243a" stroke="#3f789c"/>
+<text x="321" y="572" fill="#f5f8fc" font-size="19" font-weight="700" text-anchor="middle">웹 포털</text>
+<text x="321" y="598" fill="#a9b8ca" font-size="14" text-anchor="middle">인증 게이트웨이 뒤</text>
+<path d="M416 580 H454" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+<rect x="458" y="490" width="598" height="190" rx="12" fill="#0a1626" stroke="#213651"/>
+<text x="476" y="516" fill="#a9b8ca" font-size="14">IDP 서비스</text>
+<g>
+<rect x="476" y="530" width="272" height="64" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="492" y="557" fill="#f5f8fc" font-size="17" font-weight="700">Build Registry</text>
+<text x="492" y="580" fill="#a9b8ca" font-size="14">빌드 버전·산출물</text>
+<rect x="766" y="530" width="272" height="64" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="782" y="557" fill="#f5f8fc" font-size="17" font-weight="700">Device Lab Manager</text>
+<text x="782" y="580" fill="#a9b8ca" font-size="14">실기기 대여·점유</text>
+<rect x="476" y="604" width="272" height="64" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="492" y="631" fill="#f5f8fc" font-size="17" font-weight="700">Test Log Search</text>
+<text x="492" y="654" fill="#a9b8ca" font-size="14">자동화 테스트 로그 검색</text>
+<rect x="766" y="604" width="272" height="64" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="782" y="631" fill="#f5f8fc" font-size="17" font-weight="700">CI Monitor</text>
+<text x="782" y="654" fill="#a9b8ca" font-size="14">빌드 상태 대시보드</text>
+</g>
+
+<!-- underlying systems -->
+<path d="M612 680 V720" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#d-arrow)"/>
+<text x="624" y="706" fill="#a9b8ca" font-size="13">CI 상태 조회</text>
+
+<rect x="44" y="728" width="1012" height="132" rx="12" fill="#0a1626" stroke="#213651" stroke-dasharray="5 4"/>
+<text x="62" y="754" fill="#a9b8ca" font-size="14">빌드·CI·버전 관리 시스템</text>
+<rect x="476" y="724" width="272" height="64" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="612" y="763" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">Jenkins</text>
+<rect x="766" y="724" width="272" height="64" rx="10" fill="#11243a" stroke="#213651" stroke-dasharray="5 4"/>
+<text x="902" y="763" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">빌드 관리 시스템</text>
+<rect x="621" y="802" width="272" height="50" rx="10" fill="#11243a" stroke="#213651"/>
+<text x="757" y="834" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">Perforce</text>
+<path d="M560 788 V826 H617" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#d-arrow)"/>
+
+<!-- legend -->
+<g font-size="13" fill="#a9b8ca">
+<line x1="44" y1="872" x2="80" y2="872" stroke="#a9b8ca" stroke-width="2"/><text x="88" y="877">개발자 이용 흐름</text>
+<line x1="210" y1="872" x2="246" y2="872" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5"/><text x="254" y="877">조회 전용(읽기만)</text>
+<line x1="390" y1="872" x2="426" y2="872" stroke="#f2b84b" stroke-width="2"/><text x="434" y="877">확인 카드 뒤 실행</text>
+</g>
+</svg>
+<svg class="arch arch-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1316" width="390" height="1316" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 사내 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-m-title arch-m-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+<title id="arch-m-title">사내 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
+<desc id="arch-m-desc">위층 AI 에이전트는 조회 전용 경로로 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 만들며, 빌드 실행·취소는 사용자 확인 카드를 거친다. 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있다.</desc>
+<defs>
+<marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b8ca"/></marker>
+<marker id="m-arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#49d9ff"/></marker>
+<marker id="m-arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker>
+</defs>
+<rect x="0" y="0" width="390" height="1316" rx="12" fill="#0a1626"/>
+
+<!-- AI layer -->
+<rect x="8" y="8" width="374" height="640" rx="12" fill="#0d1a2b" stroke="#2b6f8f" stroke-width="1.5"/>
+<text x="24" y="36" fill="#49d9ff" font-size="14" font-weight="700" letter-spacing="1">위층 · AI 에이전트 계층</text>
+<text x="24" y="58" fill="#a9b8ca" font-size="13">기존 플랫폼 위에 나중에 추가</text>
+<rect x="24" y="72" width="342" height="34" rx="17" fill="#11243a" stroke="#49d9ff"/>
+<text x="195" y="94" fill="#f5f8fc" font-size="15" font-weight="700" text-anchor="middle">조회는 에이전트가, 실행은 사람이 결정한다</text>
+
+<rect x="24" y="122" width="342" height="60" rx="10" fill="#11243a" stroke="#49d9ff" stroke-width="1.5"/>
+<text x="195" y="150" fill="#f5f8fc" font-size="18" font-weight="700" text-anchor="middle">AI 에이전트</text>
+<text x="195" y="171" fill="#a9b8ca" font-size="13" text-anchor="middle">Agent Service</text>
+
+<!-- read path -->
+<path d="M195 182 V206" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="24" y="226" fill="#49d9ff" font-size="14" font-weight="700">조회 전용 · 읽기만 함</text>
+<path d="M195 206 V240 H60 V262" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-arrow-cyan)"/>
+<path d="M195 240 H330 V262" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-arrow-cyan)"/>
+<rect x="24" y="266" width="166" height="118" rx="10" fill="#0a1626" stroke="#213651"/>
+<text x="38" y="292" fill="#f5f8fc" font-size="15" font-weight="700">빌드 실패 원인 분석</text>
+<text x="38" y="318" fill="#a9b8ca" font-size="13">빌드 관리 시스템 ·</text>
+<text x="38" y="338" fill="#a9b8ca" font-size="13">Jenkins 콘솔 로그 ·</text>
+<text x="38" y="358" fill="#a9b8ca" font-size="13">P4 diff 조회</text>
+<rect x="200" y="266" width="166" height="118" rx="10" fill="#0a1626" stroke="#213651"/>
+<text x="214" y="292" fill="#f5f8fc" font-size="15" font-weight="700">빌드 업데이트</text>
+<text x="214" y="313" fill="#f5f8fc" font-size="15" font-weight="700">노트 생성</text>
+<text x="214" y="338" fill="#a9b8ca" font-size="13">Skill</text>
+
+<!-- action path -->
+<text x="30" y="414" fill="#f2b84b" font-size="14" font-weight="700">실행 · 사용자 확인 필요</text>
+<path d="M195 182 V200 H14 V452 H20" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#m-arrow-amber)"/>
+<rect x="24" y="428" width="342" height="56" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="195" y="452" fill="#f5f8fc" font-size="16" font-weight="700" text-anchor="middle">확인 카드</text>
+<text x="195" y="473" fill="#a9b8ca" font-size="13" text-anchor="middle">에이전트는 여기까지만</text>
+<path d="M195 484 V510" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#m-arrow-amber)"/>
+<text x="207" y="503" fill="#f2b84b" font-size="13">사용자가 누름</text>
+<rect x="24" y="514" width="342" height="48" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="195" y="544" fill="#f5f8fc" font-size="16" font-weight="700" text-anchor="middle">사용자가 확인</text>
+<path d="M195 562 V588" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#m-arrow-amber)"/>
+<rect x="24" y="592" width="342" height="44" rx="10" fill="#0a1626" stroke="#f2b84b"/>
+<text x="195" y="620" fill="#f5f8fc" font-size="16" font-weight="700" text-anchor="middle">빌드 실행·취소</text>
+
+<!-- between layers -->
+<path d="M110 648 V678" fill="none" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-arrow-cyan)"/>
+<text x="122" y="670" fill="#49d9ff" font-size="13">도구 호출 · 조회 전용(읽기만)</text>
+<path d="M300 636 V678" fill="none" stroke="#f2b84b" stroke-width="2" marker-end="url(#m-arrow-amber)"/>
+<text x="195" y="698" fill="#f2b84b" font-size="13" text-anchor="middle">확인한 뒤에만 실행</text>
+
+<!-- platform layer -->
+<rect x="8" y="708" width="374" height="556" rx="12" fill="#0d1a2b" stroke="#213651" stroke-width="1.5"/>
+<text x="24" y="736" fill="#49d9ff" font-size="14" font-weight="700" letter-spacing="1">아래층 · 사내 개발자 플랫폼(IDP)</text>
+<rect x="24" y="750" width="342" height="46" rx="10" fill="#11243a" stroke="#3f789c"/>
+<text x="195" y="779" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">개발자</text>
+<path d="M195 796 V820" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#m-arrow)"/>
+<rect x="24" y="824" width="342" height="60" rx="10" fill="#11243a" stroke="#3f789c"/>
+<text x="195" y="850" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">웹 포털</text>
+<text x="195" y="872" fill="#a9b8ca" font-size="13" text-anchor="middle">인증 게이트웨이 뒤</text>
+<path d="M195 884 V908" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#m-arrow)"/>
+
+<rect x="24" y="912" width="342" height="190" rx="10" fill="#0a1626" stroke="#213651"/>
+<text x="38" y="934" fill="#a9b8ca" font-size="13">IDP 서비스</text>
+<rect x="36" y="944" width="154" height="70" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="46" y="972" fill="#f5f8fc" font-size="14" font-weight="700">Build Registry</text>
+<text x="46" y="994" fill="#a9b8ca" font-size="12">빌드 버전·산출물</text>
+<rect x="200" y="944" width="154" height="70" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="210" y="970" fill="#f5f8fc" font-size="14" font-weight="700">Device Lab</text>
+<text x="210" y="988" fill="#f5f8fc" font-size="14" font-weight="700">Manager</text>
+<text x="210" y="1007" fill="#a9b8ca" font-size="12">실기기 대여·점유</text>
+<rect x="36" y="1022" width="154" height="70" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="46" y="1050" fill="#f5f8fc" font-size="14" font-weight="700">Test Log Search</text>
+<text x="46" y="1072" fill="#a9b8ca" font-size="12">자동화 테스트 로그 검색</text>
+<rect x="200" y="1022" width="154" height="70" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="210" y="1050" fill="#f5f8fc" font-size="14" font-weight="700">CI Monitor</text>
+<text x="210" y="1072" fill="#a9b8ca" font-size="12">빌드 상태 대시보드</text>
+
+<rect x="24" y="1136" width="342" height="116" rx="10" fill="#0a1626" stroke="#213651" stroke-dasharray="5 4"/>
+<rect x="36" y="1148" width="154" height="44" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="113" y="1176" fill="#f5f8fc" font-size="15" font-weight="700" text-anchor="middle">Jenkins</text>
+<rect x="200" y="1148" width="154" height="44" rx="8" fill="#11243a" stroke="#213651" stroke-dasharray="5 4"/>
+<text x="277" y="1176" fill="#f5f8fc" font-size="15" font-weight="700" text-anchor="middle">빌드 관리 시스템</text>
+<rect x="154" y="1200" width="120" height="42" rx="8" fill="#11243a" stroke="#213651"/>
+<text x="214" y="1227" fill="#f5f8fc" font-size="15" font-weight="700" text-anchor="middle">Perforce</text>
+<path d="M113 1102 V1144" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#m-arrow)"/>
+<text x="123" y="1128" fill="#a9b8ca" font-size="12">CI 상태 조회</text>
+<path d="M113 1192 V1221 H150" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#m-arrow)"/>
+
+<g font-size="12" fill="#a9b8ca">
+<line x1="24" y1="1288" x2="50" y2="1288" stroke="#a9b8ca" stroke-width="2"/><text x="56" y="1292">개발자 이용 흐름</text>
+<line x1="150" y1="1288" x2="176" y2="1288" stroke="#49d9ff" stroke-width="2" stroke-dasharray="6 5"/><text x="182" y="1292">조회 전용</text>
+<line x1="250" y1="1288" x2="276" y2="1288" stroke="#f2b84b" stroke-width="2"/><text x="282" y="1292">확인 뒤 실행</text>
+</g>
+</svg>
+</figure>
+</section>
+
 <section class="block" id="platform">
 <div class="label">01 · 기반 플랫폼</div>
 <h2>개발자가 쓰는 사내 개발자 플랫폼(IDP)이 먼저 있었다</h2>
