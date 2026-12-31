@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기</title><meta name="description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:title" content="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기"><meta property="og:description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:type" content="article"><meta property="og:url" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/"><meta property="og:image" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/cover.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../style.css"></head><body><main class="wrap"><header class="hero"><div class="eyebrow">INTERNAL DEVELOPER PLATFORM · FEATURED CASE STUDY</div><h1>사내 개발자 플랫폼(IDP)에<br>AI 에이전트 붙이기</h1><p>로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례입니다.</p><div class="actions"><a class="button" href="../">전체 포트폴리오</a></div></header><article class="case" id="idp-ai-agent">
+<figure class="slide"><img src="cover.png" alt="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기 표지" loading="eager"></figure>
+
+<section class="block" id="platform">
+<div class="label">01 · 기반 플랫폼</div>
+<h2>개발자가 쓰는 사내 개발자 플랫폼(IDP)이 먼저 있었다</h2>
+<p>인증 게이트웨이 뒤의 웹 포털에서 빌드와 테스트를 위한 사내 서비스를 제공합니다.</p>
+<div class="grid">
+<div class="item"><h3>Build Registry</h3><p>빌드 버전과 산출물 정보를 관리합니다.</p></div>
+<div class="item"><h3>Device Lab Manager</h3><p>실기기 대여와 점유를 관리합니다.</p></div>
+<div class="item"><h3>Test Log Search</h3><p>자동화 테스트 로그를 검색합니다.</p></div>
+<div class="item"><h3>CI Monitor</h3><p>빌드 상태 대시보드입니다.</p></div>
+</div>
+<p class="note">네 서비스는 인증 게이트웨이 뒤에서 동작합니다.</p>
+</section>
+
+<section class="block" id="ai">
+<div class="label">02 · 그 위에 붙인 AI</div>
+<h2>플랫폼을 다시 만들지 않고, 에이전트가 그 위에서 일하게 했다</h2>
+<div class="grid">
+<div class="item"><h3>빌드 실패 원인 분석</h3><p>BMS, Jenkins 콘솔 로그, P4 diff를 함께 조회해 빌드가 실패한 원인을 분석합니다. 세 곳 모두 읽기만 합니다.</p></div>
+<div class="item"><h3>빌드 업데이트 노트 생성</h3><p>빌드 업데이트 노트를 만드는 작업을 Skill로 두었습니다.</p></div>
+<div class="item"><h3>빌드 실행·취소</h3><p>에이전트는 확인 카드까지만 띄웁니다. 사용자가 확인 카드를 직접 눌렀을 때만 빌드를 실행하거나 취소합니다.</p></div>
+</div>
+</section>
+
+<section class="block" id="principle">
+<div class="label">03 · 설계 원칙</div>
+<h2>조회는 에이전트가, 실행은 사람이 결정한다</h2>
+<ul>
+<li>원인 분석에 쓰는 BMS, Jenkins 콘솔 로그, P4 diff는 읽기 전용으로만 조회합니다.</li>
+<li>빌드 실행·취소처럼 결과를 바꾸는 작업은 확인 카드를 사용자가 누른 뒤에만 실행합니다.</li>
+</ul>
+</section>
+</article><p class="foot">© 2026 Hyung geun Kim · 공개 가능한 범위로 정리한 포트폴리오 자료입니다.</p></main></body></html>
