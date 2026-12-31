@@ -1,13 +1,13 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기</title><meta name="description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:title" content="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기"><meta property="og:description" content="로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:type" content="article"><meta property="og:url" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/"><meta property="og:image" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/cover.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../style.css"></head><body><main class="wrap"><header class="hero"><div class="eyebrow">INTERNAL DEVELOPER PLATFORM · FEATURED CASE STUDY</div><h1>사내 개발자 플랫폼(IDP)에<br>AI 에이전트 붙이기</h1><p>로스트아크 모바일 개발 조직을 위한 사내 개발자 플랫폼 위에 AI 에이전트를 붙인 사례입니다.</p><div class="actions"><a class="button" href="../">전체 포트폴리오</a></div></header><article class="case" id="idp-ai-agent">
-<figure class="slide"><img src="cover.png" alt="사내 개발자 플랫폼(IDP)에 AI 에이전트 붙이기 표지" loading="eager"></figure>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개발자 플랫폼(IDP)에 AI 에이전트 붙이기</title><meta name="description" content="로스트아크 모바일 개발 조직을 위한 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:title" content="개발자 플랫폼(IDP)에 AI 에이전트 붙이기"><meta property="og:description" content="로스트아크 모바일 개발 조직을 위한 개발자 플랫폼 위에 AI 에이전트를 붙인 사례"><meta property="og:type" content="article"><meta property="og:url" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/"><meta property="og:image" content="https://hgkim0105.github.io/linkedin-featured/04-idp-ai-agent/cover.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="../style.css"></head><body><main class="wrap"><header class="hero"><div class="eyebrow">INTERNAL DEVELOPER PLATFORM · FEATURED CASE STUDY</div><h1>개발자 플랫폼(IDP)에<br>AI 에이전트 붙이기</h1><p>로스트아크 모바일 개발 조직을 위한 개발자 플랫폼 위에 AI 에이전트를 붙인 사례입니다.</p><div class="actions"><a class="button" href="../">전체 포트폴리오</a></div></header><article class="case" id="idp-ai-agent">
+<figure class="slide"><img src="cover.png" alt="개발자 플랫폼(IDP)에 AI 에이전트 붙이기 표지" loading="eager"></figure>
 
 <section class="block" id="architecture">
 <div class="label">아키텍처</div>
 <h2>아키텍처 한눈에 보기</h2>
-<p>개발자가 쓰는 사내 개발자 플랫폼(IDP) 위에 AI 에이전트 계층을 나중에 붙였습니다. 에이전트는 조회는 직접 하고, 빌드 실행·취소는 사용자가 확인 카드를 누른 뒤에만 실행합니다.</p>
+<p>개발자가 쓰는 개발 조직용 개발자 플랫폼(IDP) 위에 AI 에이전트 계층을 나중에 붙였습니다. 에이전트는 조회는 직접 하고, 빌드 실행·취소는 사용자가 확인 카드를 누른 뒤에만 실행합니다.</p>
 <figure class="diagram">
-<svg class="arch arch-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 사내 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-d-title arch-d-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
-<title id="arch-d-title">사내 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
+<svg class="arch arch-desktop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 개발 조직용 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-d-title arch-d-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+<title id="arch-d-title">개발 조직용 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
 <desc id="arch-d-desc">아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있다. 위층 AI 에이전트는 조회 전용 경로로 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 만들며, 빌드 실행·취소는 사용자 확인 카드를 거친다.</desc>
 <defs>
 <marker id="d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b8ca"/></marker>
@@ -60,7 +60,7 @@
 
 <!-- platform layer -->
 <rect x="20" y="432" width="1060" height="448" rx="14" fill="#0d1a2b" stroke="#213651" stroke-width="1.5"/>
-<text x="44" y="466" fill="#49d9ff" font-size="15" font-weight="700" letter-spacing="1">아래층 · 사내 개발자 플랫폼(IDP)</text>
+<text x="44" y="466" fill="#49d9ff" font-size="15" font-weight="700" letter-spacing="1">아래층 · 개발 조직용 개발자 플랫폼(IDP)</text>
 
 <rect x="44" y="540" width="140" height="80" rx="12" fill="#11243a" stroke="#3f789c"/>
 <text x="114" y="587" fill="#f5f8fc" font-size="19" font-weight="700" text-anchor="middle">개발자</text>
@@ -108,8 +108,8 @@
 <line x1="390" y1="872" x2="426" y2="872" stroke="#f2b84b" stroke-width="2"/><text x="434" y="877">확인 카드 뒤 실행</text>
 </g>
 </svg>
-<svg class="arch arch-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1316" width="390" height="1316" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 사내 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-m-title arch-m-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
-<title id="arch-m-title">사내 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
+<svg class="arch arch-mobile" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1316" width="390" height="1316" role="img" aria-label="아키텍처 다이어그램: 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰는 개발 조직용 개발자 플랫폼(IDP)이고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있습니다. 위층 AI 에이전트는 조회 전용 경로로 빌드 관리 시스템, Jenkins 콘솔 로그, P4 diff를 조회해 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 생성합니다. 빌드 실행·취소는 확인 카드를 사용자가 직접 눌렀을 때만 실행됩니다." aria-labelledby="arch-m-title arch-m-desc" font-family="Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif">
+<title id="arch-m-title">개발 조직용 개발자 플랫폼(IDP)과 그 위에 붙인 AI 에이전트 구조</title>
 <desc id="arch-m-desc">위층 AI 에이전트는 조회 전용 경로로 빌드 실패 원인을 분석하고 빌드 업데이트 노트를 만들며, 빌드 실행·취소는 사용자 확인 카드를 거친다. 아래층은 개발자가 인증 게이트웨이 뒤의 웹 포털로 Build Registry, Device Lab Manager, Test Log Search, CI Monitor를 쓰고, 그 아래에 Jenkins, Perforce, 빌드 관리 시스템이 있다.</desc>
 <defs>
 <marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9b8ca"/></marker>
@@ -165,7 +165,7 @@
 
 <!-- platform layer -->
 <rect x="8" y="708" width="374" height="556" rx="12" fill="#0d1a2b" stroke="#213651" stroke-width="1.5"/>
-<text x="24" y="736" fill="#49d9ff" font-size="14" font-weight="700" letter-spacing="1">아래층 · 사내 개발자 플랫폼(IDP)</text>
+<text x="24" y="736" fill="#49d9ff" font-size="14" font-weight="700" letter-spacing="1">아래층 · 개발 조직용 개발자 플랫폼(IDP)</text>
 <rect x="24" y="750" width="342" height="46" rx="10" fill="#11243a" stroke="#3f789c"/>
 <text x="195" y="779" fill="#f5f8fc" font-size="17" font-weight="700" text-anchor="middle">개발자</text>
 <path d="M195 796 V820" fill="none" stroke="#a9b8ca" stroke-width="2" marker-end="url(#m-arrow)"/>
@@ -208,13 +208,13 @@
 </g>
 </svg>
 </figure>
-<p class="caption">실제 플랫폼은 사내 서비스 10여 개와 인증·디렉터리·알림·스케줄러 같은 공통 컴포넌트로 구성되며, 이 그림은 AI가 붙는 경로만 추렸습니다.</p>
+<p class="caption">실제 플랫폼은 개발 조직용 서비스 10여 개와 인증·디렉터리·알림·스케줄러 같은 공통 컴포넌트로 구성되며, 이 그림은 AI가 붙는 경로만 추렸습니다.</p>
 </section>
 
 <section class="block" id="platform">
 <div class="label">01 · 기반 플랫폼</div>
-<h2>개발자가 쓰는 사내 개발자 플랫폼(IDP)이 먼저 있었다</h2>
-<p>인증 게이트웨이 뒤의 웹 포털에서 빌드와 테스트를 위한 사내 서비스를 제공합니다.</p>
+<h2>개발자가 쓰는 개발 조직용 개발자 플랫폼(IDP)이 먼저 있었다</h2>
+<p>인증 게이트웨이 뒤의 웹 포털에서 빌드와 테스트를 위한 개발 조직용 서비스를 제공합니다.</p>
 <div class="grid">
 <div class="item"><h3>Build Registry</h3><p>빌드 버전과 산출물 정보를 관리합니다.</p></div>
 <div class="item"><h3>Device Lab Manager</h3><p>실기기 대여와 점유를 관리합니다.</p></div>
